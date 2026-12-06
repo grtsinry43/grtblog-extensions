@@ -1,0 +1,92 @@
+@import '../../../shared/base.css';
+
+/* Full-bleed contour hairline watermark fading smoothly from the right edge */
+.grt-loc-contour {
+  position: absolute;
+  inset: 0;
+  color: var(--grt-ink-500);
+  pointer-events: none;
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 12%, transparent 64%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 12%, transparent 64%);
+  opacity: 0.78;
+  transition: opacity 0.4s var(--grt-ease);
+}
+
+.grt-loc-contour svg {
+  width: 100%;
+  height: 100%;
+}
+
+.grt-loc-card:hover .grt-loc-contour {
+  opacity: 1;
+}
+
+.grt-loc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 22px;
+}
+
+.grt-loc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grt-loc-name {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.grt-loc-addr {
+  font-size: 12.5px;
+}
+
+.grt-loc-coords {
+  margin: 1px 0 0;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--grt-faint);
+}
+
+.grt-loc-note {
+  margin: 8px 0 2px;
+  padding: 6px 0 2px 12px;
+  border-left: 1px solid var(--grt-line-strong);
+  font-family: var(--grt-font-serif);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--grt-body);
+}
+
+.grt-loc-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+
+.grt-loc-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--grt-soft);
+  transition: color 0.2s;
+}
+
+.grt-loc-links a:hover {
+  color: var(--grt-accent-strong);
+}
+
+.grt-loc-links svg {
+  width: 11px;
+  height: 11px;
+}
+
+.grt-loc-sep {
+  color: var(--grt-line-strong);
+  user-select: none;
+}

@@ -1,0 +1,225 @@
+@import '../../../shared/base.css';
+
+.grt-chart-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+.grt-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 22px;
+}
+
+.grt-chart-head--minimal {
+  justify-content: flex-end;
+  min-height: 16px;
+}
+
+.grt-chart-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grt-chart-title {
+  font-size: 16px;
+}
+
+.grt-chart-readout {
+  font-size: 11.5px;
+  color: var(--grt-faint);
+  transition: color 0.2s;
+}
+
+.grt-chart-readout.is-active {
+  color: var(--grt-accent-strong);
+}
+
+.grt-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grt-chart-grid {
+  stroke: var(--grt-line);
+  stroke-dasharray: 2 4;
+  stroke-width: 1;
+}
+
+.grt-chart-axis {
+  stroke: var(--grt-line-strong);
+  stroke-width: 1;
+}
+
+.grt-chart-guide {
+  stroke: var(--grt-jade-500);
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.grt-chart-guide.is-hot {
+  opacity: 0.55;
+}
+
+.grt-chart-tick,
+.grt-chart-xlabel,
+.grt-chart-val {
+  fill: var(--grt-faint);
+  font-family: var(--grt-font-mono);
+  font-size: 10.5px;
+}
+
+.grt-chart-xlabel {
+  font-family: var(--grt-font-sans);
+}
+
+.grt-chart-val {
+  fill: var(--grt-accent-strong);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.grt-chart-val.is-hot {
+  opacity: 1;
+}
+
+.grt-chart-bar {
+  cursor: pointer;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.grt-chart-bar.is-hot {
+  filter: saturate(1.18) brightness(1.06);
+}
+
+.grt-chart-line {
+  stroke: var(--grt-jade-600);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.grt-root[data-theme='dark'] .grt-chart-line {
+  stroke: var(--grt-jade-400);
+}
+
+.grt-chart-point {
+  fill: var(--grt-ink-0);
+  stroke: var(--grt-jade-600);
+  stroke-width: 1.8;
+  transition: r 0.2s;
+}
+
+.grt-root[data-theme='dark'] .grt-chart-point {
+  fill: var(--grt-ink-900);
+  stroke: var(--grt-jade-400);
+}
+
+.grt-chart-point.is-hot {
+  fill: var(--grt-jade-500);
+}
+
+.grt-chart-hit {
+  cursor: pointer;
+}
+
+/* ---------- donut ---------- */
+
+.grt-chart-donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 30px;
+  padding: 4px 0;
+}
+
+.grt-chart-donut-svg {
+  flex-shrink: 0;
+}
+
+.grt-chart-seg {
+  cursor: pointer;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.grt-chart-seg.is-hot {
+  filter: brightness(1.08);
+}
+
+.grt-chart-center-val {
+  fill: var(--grt-title);
+  font-family: var(--grt-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.grt-chart-center-sub {
+  fill: var(--grt-faint);
+  font-size: 10.5px;
+}
+
+.grt-chart-legend {
+  display: flex;
+  flex: 1;
+  min-width: 180px;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grt-chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--grt-radius-default);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.grt-chart-legend-item.is-hot {
+  background: var(--grt-tint);
+}
+
+.grt-chart-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 99px;
+}
+
+.grt-chart-legend-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--grt-body);
+}
+
+.grt-chart-legend-val {
+  font-size: 11.5px;
+  color: var(--grt-title);
+}
+
+.grt-chart-legend-pct {
+  width: 42px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--grt-faint);
+}

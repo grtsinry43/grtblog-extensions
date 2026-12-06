@@ -1,0 +1,51 @@
+/* Vertical classical typesetting scoped strictly to .grt-pe-vertical */
+
+.grt-pe-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  max-height: var(--grt-pe-vertical-h, 68vh);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 24px 20px;
+  border: 1px solid rgba(231, 229, 228, 0.7);
+  border-radius: 3px;
+  background: rgba(251, 249, 245, 0.65);
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  scrollbar-width: thin;
+}
+
+:root.dark .grt-pe-vertical {
+  border-color: rgba(68, 64, 60, 0.65);
+  background: rgba(28, 25, 23, 0.4);
+}
+
+.grt-pe-vertical p {
+  text-indent: 2em;
+  margin-block: 0;
+  margin-inline: 0.85em;
+}
+
+.grt-pe-vertical h1,
+.grt-pe-vertical h2,
+.grt-pe-vertical h3 {
+  margin-inline: 1.4em 0.9em;
+  letter-spacing: 0.14em;
+}
+
+.grt-pe-vertical pre,
+.grt-pe-vertical code,
+.grt-pe-vertical table,
+.grt-pe-vertical img {
+  writing-mode: horizontal-tb;
+}
+
+@media (max-width: 640px) {
+  .grt-pe-vertical {
+    writing-mode: horizontal-tb;
+    max-height: none;
+    overflow-x: visible;
+    padding: 16px;
+  }
+}

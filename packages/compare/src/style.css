@@ -1,0 +1,140 @@
+@import '../../../shared/base.css';
+
+.grt-compare-figure {
+  margin: 0;
+}
+
+.grt-compare-stage {
+  --pos: 50%;
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+  border: 1px solid var(--grt-line);
+  border-radius: var(--grt-radius-default);
+  background: var(--grt-ink-100);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.grt-root[data-theme='dark'] .grt-compare-stage {
+  background: var(--grt-ink-900);
+}
+
+.grt-compare-stage.is-ready {
+  min-height: 0;
+}
+
+.grt-compare-img {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.grt-compare-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.grt-compare-before .grt-compare-img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.grt-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 44px;
+  margin-left: -22px;
+  outline: none;
+}
+
+.grt-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 0.5px rgba(12, 10, 9, 0.15), 0 0 14px rgba(12, 10, 9, 0.25);
+}
+
+.grt-compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--grt-jade-700);
+  box-shadow: 0 8px 22px -6px rgba(12, 10, 9, 0.4);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.3s var(--grt-ease),
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.grt-compare-knob svg {
+  width: 13px;
+  height: 13px;
+  margin: 0 -2px;
+}
+
+.grt-compare-stage:hover .grt-compare-knob,
+.grt-compare-stage.is-dragging .grt-compare-knob {
+  transform: scale(1.08);
+}
+
+.grt-compare-handle:focus-visible .grt-compare-knob,
+.grt-compare-stage.is-dragging .grt-compare-knob {
+  background: var(--grt-jade-600);
+  color: #fff;
+}
+
+.grt-compare-tag {
+  position: absolute;
+  top: 12px;
+  padding: 3px 8px;
+  border-radius: var(--grt-radius-default);
+  background: rgba(12, 10, 9, 0.55);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.grt-compare-tag--a {
+  left: 12px;
+}
+
+.grt-compare-tag--b {
+  right: 12px;
+}
+
+.is-a-hidden .grt-compare-tag--a,
+.is-b-hidden .grt-compare-tag--b {
+  opacity: 0;
+}
+
+.grt-compare-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--grt-soft);
+}

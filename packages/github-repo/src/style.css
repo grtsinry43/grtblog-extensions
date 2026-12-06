@@ -1,0 +1,158 @@
+@import '../../../shared/base.css';
+
+.grt-gh-card {
+  min-height: 112px;
+}
+
+/* Delicate architectural diagonal hairlines & soft jade wash fading from right */
+.grt-gh-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60% 100% at 100% 0%, rgba(20, 184, 166, 0.08), transparent 65%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 11px,
+      rgba(168, 162, 158, 0.14) 11px 12px
+    );
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65), transparent 46%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65), transparent 46%);
+  opacity: 0.7;
+  transition: opacity 0.4s var(--grt-ease);
+}
+
+.grt-gh-card:hover .grt-gh-lines {
+  opacity: 1;
+}
+
+.grt-gh-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 22px;
+}
+
+.grt-gh-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grt-gh-archived {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--grt-amber-600);
+}
+
+.grt-gh-archived[hidden] {
+  display: none;
+}
+
+.grt-gh-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.grt-gh-name {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.grt-gh-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--grt-faint);
+  opacity: 0.55;
+  transform: translate(-2px, 2px);
+  transition:
+    color 0.3s,
+    opacity 0.3s,
+    transform 0.35s var(--grt-ease);
+}
+
+.grt-gh-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.grt-gh-card:hover .grt-gh-arrow {
+  color: var(--grt-jade-500);
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.grt-gh-desc {
+  margin-top: 2px;
+  font-size: 12.5px;
+}
+
+.grt-gh-divider {
+  height: 1px;
+  margin-top: 8px;
+  background: linear-gradient(to right, var(--grt-line), transparent 85%);
+}
+
+.grt-gh-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 18px;
+  margin-top: 4px;
+  font-family: var(--grt-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--grt-soft);
+}
+
+.grt-gh-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.grt-gh-stats svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.72;
+}
+
+.grt-gh-lang {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+}
+
+.grt-gh-updated {
+  margin-left: auto;
+  font-family: var(--grt-font-sans);
+  font-size: 11px;
+  color: var(--grt-faint);
+}
+
+.grt-gh-skel {
+  width: 110px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--grt-line) 0%, var(--grt-line-strong) 50%, var(--grt-line) 100%);
+  background-size: 200% 100%;
+  animation: grt-gh-shimmer 1.4s ease-in-out infinite;
+}
+
+.grt-gh-skel--short {
+  width: 56px;
+}
+
+@keyframes grt-gh-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "reveal",
+  "version": "0.1.0",
+  "kind": "page-effect",
+  "displayName": "段落渐显",
+  "description": "滚动阅读时让视口下方的段落与图片柔和浮现。开启减弱动态效果或脚本异常时，正文始终立即可见。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "light",
+  "params": [
+    { "key": "distance", "label": "位移距离 (px)", "inputType": "number", "defaultValue": "14" },
+    { "key": "duration", "label": "过渡时长 (ms)", "inputType": "number", "defaultValue": "520" }
+  ]
+}

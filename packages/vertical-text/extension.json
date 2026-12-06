@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "vertical-text",
+  "version": "0.1.0",
+  "kind": "page-effect",
+  "displayName": "竖排古文模式",
+  "description": "将文章正文切换为传统右起竖排排版，适合古诗词、书信与古典散文阅读，并支持横向滚轮浏览。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "light",
+  "params": [
+    { "key": "height", "label": "排版高度", "placeholder": "68vh", "defaultValue": "68vh" },
+    { "key": "wheel", "label": "滚轮横向翻页", "inputType": "switch", "defaultValue": "true" }
+  ]
+}

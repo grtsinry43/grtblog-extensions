@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "letter",
+  "version": "0.1.0",
+  "kind": "page-effect",
+  "displayName": "信笺纸张风格",
+  "description": "为正文铺上温润的信笺纸张底纹与衬线排版，支持横线、方格与素笺三种样式，以及可选的右上角印章文字。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "light",
+  "params": [
+    { "key": "paper", "label": "纸张纹理", "placeholder": "ruled / grid / plain", "defaultValue": "ruled" },
+    { "key": "seal", "label": "印章文字 (可选)", "placeholder": "例如：见字如面" }
+  ]
+}

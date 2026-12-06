@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "media-card",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "书影音卡片",
+  "description": "记录读过的书、看过的电影、听过的专辑或玩过的游戏，支持评分、状态标签与短评。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "block": {
+    "label": "书影音",
+    "attrs": [
+      { "key": "type", "label": "类型", "placeholder": "book / movie / music / game", "defaultValue": "book" },
+      { "key": "title", "label": "作品名", "placeholder": "作品名称", "defaultValue": "设计中的设计" },
+      { "key": "creator", "label": "作者 / 导演", "placeholder": "可选", "defaultValue": "原研哉" },
+      { "key": "year", "label": "年份", "placeholder": "2024", "defaultValue": "2006" },
+      { "key": "rating", "label": "评分 (0-5)", "inputType": "number", "placeholder": "4.5", "defaultValue": "4.5" },
+      { "key": "status", "label": "状态", "placeholder": "读过 / 看过 / 在看", "defaultValue": "读过" },
+      { "key": "cover", "label": "封面图", "placeholder": "https://..." },
+      { "key": "url", "label": "详情链接", "placeholder": "可选" }
+    ],
+    "body": {
+      "label": "短评",
+      "placeholder": "写一句简短的评价或摘录…",
+      "defaultValue": "设计的本质不是创造形式，而是发现问题并重新审视日常。"
+    },
+    "insertTemplate": "::: ext use=\"grtblog/media-card\" type=\"book\" title=\"设计中的设计\" creator=\"原研哉\" year=\"2006\" rating=\"4.5\" status=\"读过\"\n设计的本质不是创造形式，而是发现问题并重新审视日常。\n:::",
+    "reserveHeight": "152px",
+    "fallbackText": "书影音卡片"
+  }
+}

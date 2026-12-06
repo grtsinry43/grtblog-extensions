@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "mourning",
+  "version": "0.1.0",
+  "kind": "site-effect",
+  "displayName": "悼念素色模式",
+  "description": "纯 CSS 实现的全站或顶栏灰度悼念模式，零运行时动画开销，停用即刻恢复原色。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "light",
+  "params": [
+    { "key": "scope", "label": "作用范围", "placeholder": "full（全站）或 header（仅顶栏）", "defaultValue": "full" },
+    { "key": "intensity", "label": "灰度强度 (%)", "inputType": "number", "defaultValue": "100" }
+  ]
+}

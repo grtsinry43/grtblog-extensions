@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "drop-cap",
+  "version": "0.1.0",
+  "kind": "page-effect",
+  "displayName": "首字下沉",
+  "description": "为文章正文首段添加杂志编辑风格的首字下沉，支持经典衬线、翠玉点缀与方框三种样式。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "light",
+  "params": [
+    { "key": "variant", "label": "样式", "placeholder": "classic / jade / boxed", "defaultValue": "classic" }
+  ]
+}

@@ -1,0 +1,135 @@
+@import '../../../shared/base.css';
+
+.grt-cd-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(50% 100% at 100% 50%, rgba(20, 184, 166, 0.08), transparent 70%);
+}
+
+.grt-cd-card[data-state='today'] .grt-bar {
+  background: var(--grt-amber-500);
+  opacity: 1;
+}
+
+.grt-cd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 22px;
+}
+
+.grt-cd-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.grt-cd-left {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grt-cd-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grt-cd-title {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.grt-cd-date {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--grt-faint);
+}
+
+.grt-cd-sep {
+  width: 1px;
+  height: 44px;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, transparent, var(--grt-line-strong), transparent);
+}
+
+.grt-cd-right {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.grt-cd-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+}
+
+.grt-cd-days {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--grt-accent-strong);
+}
+
+.grt-cd-card[data-state='past'] .grt-cd-days {
+  color: var(--grt-title);
+}
+
+.grt-cd-card[data-state='today'] .grt-cd-days {
+  font-size: 26px;
+  color: var(--grt-amber-600);
+}
+
+.grt-cd-unit {
+  font-size: 12px;
+  color: var(--grt-soft);
+}
+
+.grt-cd-clock {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--grt-faint);
+}
+
+.grt-cd-clock:empty {
+  display: none;
+}
+
+.grt-cd-note {
+  margin: 0;
+  padding: 8px 0 0 12px;
+  border-top: 1px solid var(--grt-line);
+  border-left: 1px solid var(--grt-line-strong);
+  font-family: var(--grt-font-serif);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--grt-soft);
+}
+
+@media (max-width: 520px) {
+  .grt-cd-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .grt-cd-sep {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--grt-line), transparent);
+  }
+  .grt-cd-right {
+    align-items: flex-start;
+  }
+  .grt-cd-days {
+    font-size: 30px;
+  }
+}

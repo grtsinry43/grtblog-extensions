@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "namespace": "grtblog",
+  "repository": "https://github.com/grtsinry43/grtblog-extensions",
+  "extensions": [
+    { "name": "video", "path": "packages/video" },
+    { "name": "github-repo", "path": "packages/github-repo" },
+    { "name": "music", "path": "packages/music" },
+    { "name": "compare", "path": "packages/compare" },
+    { "name": "countdown", "path": "packages/countdown" },
+    { "name": "media-card", "path": "packages/media-card" },
+    { "name": "chart", "path": "packages/chart" },
+    { "name": "quiz", "path": "packages/quiz" },
+    { "name": "location", "path": "packages/location" },
+    { "name": "vertical-text", "path": "packages/vertical-text" },
+    { "name": "drop-cap", "path": "packages/drop-cap" },
+    { "name": "letter", "path": "packages/letter" },
+    { "name": "reveal", "path": "packages/reveal" },
+    { "name": "festive", "path": "packages/festive" },
+    { "name": "mourning", "path": "packages/mourning" }
+  ]
+}

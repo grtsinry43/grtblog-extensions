@@ -1,0 +1,275 @@
+/*
+ * Shared editorial base for GrtBlog official blocks.
+ * Aligned with GrtBlog's literary/architectural language (YearCard, Timeline, LinkCard):
+ *   3px radius · hairline rules · expanding jade lines · serif display titles · ink/jade palette.
+ */
+@import '@grtblog/extension-sdk/tokens.css';
+
+.grt-root {
+  --grt-bar: var(--grt-ink-200);
+  --grt-card-bg: rgba(250, 250, 249, 0.35);
+  --grt-card-bg-hover: #ffffff;
+  --grt-line: rgba(231, 229, 228, 0.72);
+  --grt-line-strong: rgba(214, 211, 209, 0.85);
+  --grt-title: var(--grt-ink-900);
+  --grt-body: var(--grt-ink-700);
+  --grt-soft: var(--grt-ink-500);
+  --grt-faint: var(--grt-ink-400);
+  --grt-accent-strong: var(--grt-jade-700);
+  --grt-hover-border: rgba(45, 212, 191, 0.45);
+  --grt-tint: rgba(240, 253, 250, 0.45);
+  --grt-ok: var(--grt-bamboo-600);
+  --grt-ok-tint: rgba(34, 197, 94, 0.08);
+  --grt-bad: var(--grt-cinnabar-600);
+  --grt-bad-tint: rgba(239, 68, 68, 0.07);
+  --grt-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  font-family: var(--grt-font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--grt-body);
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+
+.grt-root[data-theme='dark'] {
+  --grt-bar: var(--grt-ink-800);
+  --grt-card-bg: rgba(28, 25, 23, 0.42);
+  --grt-card-bg-hover: rgba(28, 25, 23, 0.65);
+  --grt-line: rgba(41, 37, 36, 0.75);
+  --grt-line-strong: rgba(68, 64, 60, 0.8);
+  --grt-title: var(--grt-ink-50);
+  --grt-body: var(--grt-ink-300);
+  --grt-soft: var(--grt-ink-400);
+  --grt-faint: var(--grt-ink-500);
+  --grt-accent-strong: var(--grt-jade-400);
+  --grt-hover-border: rgba(17, 94, 89, 0.85);
+  --grt-tint: rgba(4, 47, 46, 0.22);
+  --grt-ok: var(--grt-bamboo-500);
+  --grt-ok-tint: rgba(34, 197, 94, 0.1);
+  --grt-bad: var(--grt-cinnabar-500);
+  --grt-bad-tint: rgba(239, 68, 68, 0.1);
+}
+
+.grt-root *,
+.grt-root *::before,
+.grt-root *::after {
+  box-sizing: border-box;
+}
+
+.grt-root img {
+  display: block;
+  max-width: 100%;
+}
+
+.grt-root svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.grt-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grt-root :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--grt-jade-500) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- editorial card & hairline ornaments ---------- */
+
+.grt-card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--grt-line);
+  border-radius: var(--grt-radius-default);
+  background: var(--grt-card-bg);
+  transition:
+    border-color 0.35s var(--grt-ease),
+    background-color 0.35s var(--grt-ease),
+    box-shadow 0.35s var(--grt-ease);
+}
+
+.grt-card--hover:hover {
+  border-color: var(--grt-hover-border);
+  background: var(--grt-card-bg-hover);
+  box-shadow: var(--grt-shadow-subtle);
+}
+
+/* Subtle top-right architectural corner tick (pure hairline) */
+.grt-card--ornate::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--grt-line-strong);
+  border-right: 1px solid var(--grt-line-strong);
+  opacity: 0.7;
+  pointer-events: none;
+  transition:
+    border-color 0.35s var(--grt-ease),
+    width 0.35s var(--grt-ease),
+    height 0.35s var(--grt-ease);
+}
+
+.grt-card--ornate:hover::after {
+  width: 14px;
+  height: 14px;
+  border-color: var(--grt-jade-500);
+}
+
+.grt-bar {
+  width: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: var(--grt-bar);
+  opacity: 0.75;
+  transition:
+    background-color 0.35s var(--grt-ease),
+    opacity 0.35s var(--grt-ease);
+}
+
+.grt-bar--accent {
+  background: var(--grt-jade-500);
+  opacity: 0.65;
+}
+
+.grt-card--hover:hover .grt-bar {
+  background: var(--grt-jade-500);
+  opacity: 1;
+}
+
+.grt-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1;
+  padding: 16px 20px;
+}
+
+/* ---------- typography & expanding hairline rule ---------- */
+
+.grt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--grt-accent-strong);
+}
+
+.grt-eyebrow svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.85;
+}
+
+.grt-rule {
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: var(--grt-line-strong);
+  transition:
+    width 0.35s var(--grt-ease),
+    background-color 0.35s var(--grt-ease);
+}
+
+.grt-card:hover .grt-rule {
+  width: 34px;
+  background: var(--grt-jade-500);
+}
+
+.grt-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--grt-title);
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+
+.grt-card--hover:hover .grt-title {
+  color: var(--grt-accent-strong);
+}
+
+.grt-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--grt-soft);
+  overflow-wrap: anywhere;
+}
+
+.grt-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.grt-serif {
+  font-family: var(--grt-font-serif);
+}
+
+.grt-mono {
+  font-family: var(--grt-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- controls ---------- */
+
+.grt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--grt-line-strong);
+  border-radius: var(--grt-radius-default);
+  background: transparent;
+  color: var(--grt-body);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background-color 0.25s;
+}
+
+.grt-btn:hover {
+  border-color: var(--grt-hover-border);
+  color: var(--grt-accent-strong);
+}
+
+.grt-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.grt-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grt-root *,
+  .grt-root *::before,
+  .grt-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

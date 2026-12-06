@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "name": "location",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "地点卡片",
+  "description": "在游记或探店文章中标注地点、地址与坐标，提供高德地图、Apple 地图和 Google Maps 快捷跳转，无需加载第三方地图 SDK。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "block": {
+    "label": "地点",
+    "attrs": [
+      { "key": "name", "label": "地点名称", "placeholder": "西湖 · 苏堤", "defaultValue": "西湖 · 苏堤" },
+      { "key": "address", "label": "地址", "placeholder": "浙江省杭州市西湖区", "defaultValue": "浙江省杭州市西湖区" },
+      { "key": "lat", "label": "纬度 (可选)", "placeholder": "30.2410", "defaultValue": "30.2410" },
+      { "key": "lng", "label": "经度 (可选)", "placeholder": "120.1386", "defaultValue": "120.1386" },
+      { "key": "date", "label": "打卡日期 (可选)", "placeholder": "2026-04-12", "defaultValue": "2026-04-12" }
+    ],
+    "body": {
+      "label": "备注",
+      "placeholder": "写一句关于这个地方的记忆…",
+      "defaultValue": "清晨薄雾未散，沿着苏堤走完六座桥。"
+    },
+    "insertTemplate": "::: ext use=\"grtblog/location\" name=\"西湖 · 苏堤\" address=\"浙江省杭州市西湖区\" lat=\"30.2410\" lng=\"120.1386\" date=\"2026-04-12\"\n清晨薄雾未散，沿着苏堤走完六座桥。\n:::",
+    "reserveHeight": "128px",
+    "fallbackText": "地点卡片"
+  }
+}

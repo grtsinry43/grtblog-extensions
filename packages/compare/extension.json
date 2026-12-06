@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "compare",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "图片对比",
+  "description": "拖动滑块对比两张图片，适合修图前后、设计改版、新旧版本对照。支持键盘操作。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "block": {
+    "label": "图片对比",
+    "attrs": [
+      { "key": "before", "label": "前图地址", "placeholder": "https://..." },
+      { "key": "after", "label": "后图地址", "placeholder": "https://..." },
+      { "key": "labels", "label": "标签", "placeholder": "之前|之后", "defaultValue": "调色前|调色后" },
+      { "key": "caption", "label": "图注", "placeholder": "可选", "defaultValue": "拖动中线对比画面细节" },
+      { "key": "start", "label": "初始位置 (%)", "inputType": "number", "defaultValue": "50" }
+    ],
+    "insertTemplate": "::: ext use=\"grtblog/compare\" before=\"\" after=\"\" labels=\"调色前|调色后\"\n:::",
+    "reserveHeight": "280px",
+    "fallbackText": "图片对比"
+  }
+}

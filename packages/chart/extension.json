@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "name": "chart",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "轻量图表",
+  "description": "零依赖纯 SVG 柱状图、折线图和环形图，每行写「名称, 数值」即可生成。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "block": {
+    "label": "图表",
+    "attrs": [
+      { "key": "type", "label": "图表类型", "placeholder": "bar / line / donut", "defaultValue": "bar" },
+      { "key": "title", "label": "标题", "placeholder": "可选", "defaultValue": "月度写作字数" },
+      { "key": "unit", "label": "单位", "placeholder": "例如 字 / ms / %", "defaultValue": "字" },
+      { "key": "height", "label": "高度 (px)", "inputType": "number", "defaultValue": "220" }
+    ],
+    "body": {
+      "label": "数据（每行：名称, 数值）",
+      "placeholder": "一月, 4200\n二月, 5800\n三月, 7300\n四月, 6500",
+      "defaultValue": "一月, 4200\n二月, 5800\n三月, 7300\n四月, 6500\n五月, 8100"
+    },
+    "insertTemplate": "::: ext use=\"grtblog/chart\" type=\"bar\" title=\"月度写作字数\" unit=\"字\"\n一月, 4200\n二月, 5800\n三月, 7300\n四月, 6500\n五月, 8100\n:::",
+    "reserveHeight": "260px",
+    "fallbackText": "图表"
+  }
+}

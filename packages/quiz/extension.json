@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": "quiz",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "闪卡 / 小测验",
+  "description": "在文章中插入选择题小测验（使用标准 Markdown 复选框 - [x] / - [ ]）或正反面闪卡。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "block": {
+    "label": "小测验",
+    "attrs": [
+      { "key": "mode", "label": "模式", "placeholder": "choice（选择题）或 card（闪卡）", "defaultValue": "choice" },
+      { "key": "title", "label": "标题", "placeholder": "知识点自测", "defaultValue": "知识点自测" }
+    ],
+    "body": {
+      "label": "题目内容（Markdown 复选框，- [x] 为正确项）",
+      "placeholder": "HTTP 304 状态码表示什么？\n- [ ] 永久重定向\n- [x] 资源未修改，可直接使用缓存\n- [ ] 网关超时\n> 命中协商缓存时服务端返回 304。",
+      "defaultValue": "HTTP 304 状态码表示什么？\n- [ ] 永久重定向\n- [x] 资源未修改，可直接使用缓存\n- [ ] 网关超时\n> 命中协商缓存时，服务端返回 304 Not Modified，无需重复传输正文。"
+    },
+    "insertTemplate": "::: ext use=\"grtblog/quiz\" mode=\"choice\" title=\"知识点自测\"\nHTTP 304 状态码表示什么？\n- [ ] 永久重定向\n- [x] 资源未修改，可直接使用缓存\n- [ ] 网关超时\n> 命中协商缓存时，服务端返回 304 Not Modified，无需重复传输正文。\n:::",
+    "reserveHeight": "180px",
+    "fallbackText": "小测验"
+  }
+}

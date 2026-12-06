@@ -1,0 +1,7 @@
+html.grt-se-mourning--full {
+  filter: grayscale(var(--grt-se-mourning, 100%));
+}
+
+html.grt-se-mourning--header header {
+  filter: grayscale(var(--grt-se-mourning, 100%));
+}

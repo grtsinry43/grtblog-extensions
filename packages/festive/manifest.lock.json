@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "files": {
+    "dist/entry.js": {
+      "sha256": "714ac1d345a8445a4ff991ccbe064fae90130325d9140c1e059a08dd32489002",
+      "size": 4462
+    },
+    "dist/style.css": {
+      "sha256": "347bcbd214360f18263e0d8a74271edac356946bf88d186e9cfd352e7ff3a3ce",
+      "size": 1962
+    }
+  }
+}

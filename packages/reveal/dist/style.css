@@ -1,0 +1,2 @@
+.grt-pe-reveal-pending{opacity:0;transform:translateY(var(--grt-pe-reveal-y,14px))}.grt-pe-reveal-shown{opacity:1;transition:opacity var(--grt-pe-reveal-ms,.52s) cubic-bezier(.2, .7, .2, 1), transform var(--grt-pe-reveal-ms,.52s) cubic-bezier(.2, .7, .2, 1);transform:none}@media (prefers-reduced-motion:reduce){.grt-pe-reveal-pending,.grt-pe-reveal-shown{opacity:1!important;transition:none!important;transform:none!important}}
+/*$vite$:1*/

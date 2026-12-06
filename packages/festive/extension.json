@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "festive",
+  "version": "0.1.0",
+  "kind": "site-effect",
+  "displayName": "节日氛围套件",
+  "description": "克制的全站节令氛围覆盖层，内置冬雪（snow）、春节红灯笼（lantern）与中秋明月（moon）。页面切到后台自动暂停，减弱动态模式下自动静止。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "light",
+  "params": [
+    { "key": "theme", "label": "主题", "placeholder": "snow / lantern / moon", "defaultValue": "snow" },
+    { "key": "density", "label": "密度 (1-100)", "inputType": "number", "defaultValue": "40" },
+    { "key": "text", "label": "灯笼文字 (可选)", "placeholder": "春 / 福", "defaultValue": "福" }
+  ]
+}

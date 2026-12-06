@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "name": "countdown",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "倒计时 / 纪念日",
+  "description": "距离某天还有多久，或某件事已经过去了多少天。时间到了会自动从倒计时变成正计时。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "block": {
+    "label": "倒计时",
+    "attrs": [
+      { "key": "date", "label": "目标日期", "placeholder": "2027-01-01", "defaultValue": "2027-01-01" },
+      { "key": "title", "label": "事件名称", "placeholder": "下一个新年", "defaultValue": "下一个新年" },
+      { "key": "clock", "label": "显示时分秒", "inputType": "switch", "defaultValue": "true" }
+    ],
+    "body": {
+      "label": "备注",
+      "placeholder": "可选的一句话说明",
+      "defaultValue": "把值得期待的日子记下来。"
+    },
+    "insertTemplate": "::: ext use=\"grtblog/countdown\" date=\"2027-01-01\" title=\"下一个新年\"\n把值得期待的日子记下来。\n:::",
+    "reserveHeight": "120px",
+    "fallbackText": "倒计时"
+  }
+}

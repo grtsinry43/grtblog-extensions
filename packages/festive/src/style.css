@@ -1,0 +1,144 @@
+.grt-se-festive {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grt-se-snow {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- lantern ---------- */
+
+.grt-se-lantern {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: grt-se-sway 5.4s ease-in-out infinite;
+}
+
+.grt-se-lantern--left {
+  left: 28px;
+}
+
+.grt-se-lantern--right {
+  right: 28px;
+  animation-delay: -2.7s;
+}
+
+.grt-se-festive[data-reduced-motion='true'] .grt-se-lantern {
+  animation: none;
+}
+
+.grt-se-lantern-cord {
+  width: 1.5px;
+  height: 18px;
+  background: rgba(217, 119, 6, 0.75);
+}
+
+.grt-se-lantern-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 36px;
+  border-radius: 18px / 14px;
+  background: radial-gradient(circle at 38% 35%, #f87171, #dc2626 62%, #991b1b);
+  box-shadow: 0 8px 24px -6px rgba(220, 38, 38, 0.42);
+}
+
+.grt-se-lantern-cap {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 4px;
+  margin-left: -10px;
+  border-radius: 1px;
+  background: #d97706;
+}
+
+.grt-se-lantern-cap--top {
+  top: -3px;
+}
+
+.grt-se-lantern-cap--bot {
+  bottom: -3px;
+}
+
+.grt-se-lantern-char {
+  color: #fef3c7;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(127, 29, 29, 0.5);
+}
+
+.grt-se-lantern-tassel {
+  width: 2px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, #d97706, #dc2626);
+}
+
+@keyframes grt-se-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* ---------- moon ---------- */
+
+.grt-se-moon {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  width: 56px;
+  height: 56px;
+}
+
+.grt-se-moon-halo {
+  position: absolute;
+  inset: -16px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
+}
+
+.grt-se-moon-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fef9c3, #fde68a 60%, #f59e0b);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.35);
+  opacity: 0.82;
+}
+
+@media (max-width: 640px) {
+  .grt-se-lantern {
+    transform: scale(0.82);
+  }
+  .grt-se-lantern--left {
+    left: 12px;
+  }
+  .grt-se-lantern--right {
+    right: 12px;
+  }
+  .grt-se-moon {
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}

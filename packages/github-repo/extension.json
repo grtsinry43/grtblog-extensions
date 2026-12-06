@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "github-repo",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "GitHub 仓库卡片",
+  "description": "展示 GitHub 仓库的简介、语言、Star 和 Fork 数。数据获取失败时仍保留可点击的仓库链接。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "permissions": ["network", "storage"],
+  "block": {
+    "label": "GitHub 仓库",
+    "attrs": [
+      { "key": "repo", "label": "仓库", "placeholder": "owner/name", "defaultValue": "grtsinry43/grtblog" },
+      { "key": "description", "label": "自定义简介", "placeholder": "可选，留空自动读取仓库简介" }
+    ],
+    "insertTemplate": "::: ext use=\"grtblog/github-repo\" repo=\"grtsinry43/grtblog\"\n:::",
+    "reserveHeight": "116px",
+    "fallbackText": "GitHub 仓库"
+  }
+}

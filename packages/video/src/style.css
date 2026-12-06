@@ -1,0 +1,225 @@
+@import '../../../shared/base.css';
+
+.grt-video {
+  margin: 0;
+}
+
+.grt-video-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--grt-line);
+  border-radius: var(--grt-radius-default);
+  background: var(--grt-ink-900);
+}
+
+.grt-video-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.grt-video-facade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.grt-video-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.15) saturate(0.95);
+  transform: scale(1.001);
+  transition:
+    transform 0.8s var(--grt-ease),
+    filter 0.6s;
+}
+
+.grt-video-facade:hover .grt-video-cover {
+  filter: none;
+  transform: scale(1.025);
+}
+
+/* Paper placeholder when no cover is available */
+.grt-video-paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(20, 184, 166, 0.22), transparent 55%),
+    radial-gradient(90% 80% at 90% 100%, rgba(245, 158, 11, 0.12), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 9px),
+    var(--grt-ink-900);
+}
+
+.grt-video-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 10, 9, 0.72) 0%, rgba(12, 10, 9, 0.16) 45%, transparent 70%);
+}
+
+/* Subtle viewfinder corner hairlines */
+.grt-video-facade::before,
+.grt-video-facade::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(255, 255, 255, 0.45);
+  border-style: solid;
+  pointer-events: none;
+  transition:
+    width 0.35s var(--grt-ease),
+    height 0.35s var(--grt-ease),
+    border-color 0.35s;
+}
+
+.grt-video-facade::before {
+  top: 14px;
+  left: 14px;
+  border-width: 1px 0 0 1px;
+}
+
+.grt-video-facade::after {
+  top: 14px;
+  right: 14px;
+  border-width: 1px 1px 0 0;
+}
+
+.grt-video-facade:hover::before,
+.grt-video-facade:hover::after {
+  width: 20px;
+  height: 20px;
+  border-color: rgba(94, 234, 212, 0.85);
+}
+
+.grt-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--grt-jade-700);
+  box-shadow: 0 10px 30px -8px rgba(12, 10, 9, 0.45);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.4s var(--grt-ease),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.grt-video-play svg {
+  width: 22px;
+  height: 22px;
+}
+
+.grt-video-facade:hover .grt-video-play {
+  transform: scale(1.08);
+  background: var(--grt-jade-600);
+  color: #fff;
+}
+
+.grt-video-meta {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grt-video-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.grt-video-provider i {
+  width: 3px;
+  height: 3px;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.grt-video-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.grt-video-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--grt-soft);
+}
+
+.grt-video-caption > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grt-video-caption a {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--grt-faint);
+  transition: color 0.2s;
+}
+
+.grt-video-caption a:hover {
+  color: var(--grt-accent-strong);
+}
+
+.grt-video-caption svg {
+  width: 11px;
+  height: 11px;
+}
+
+@media (max-width: 520px) {
+  .grt-video-play {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+  }
+  .grt-video-title {
+    font-size: 13px;
+  }
+}

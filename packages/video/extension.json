@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "name": "video",
+  "version": "0.1.0",
+  "kind": "block",
+  "displayName": "视频卡片",
+  "description": "嵌入 B 站、YouTube、Vimeo 或视频文件。点击后才加载播放器，不拖慢页面，也不提前向第三方发送访客信息。",
+  "author": "grtsinry43",
+  "license": "MIT",
+  "engine": { "sdk": 1 },
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "isolation": "shadow",
+  "permissions": ["network"],
+  "block": {
+    "label": "视频",
+    "attrs": [
+      { "key": "src", "label": "视频地址", "placeholder": "https://www.bilibili.com/video/BV...", "defaultValue": "https://www.bilibili.com/video/BV1GJ411x7h7" },
+      { "key": "title", "label": "标题", "placeholder": "可选", "defaultValue": "视频标题" },
+      { "key": "cover", "label": "封面图", "placeholder": "可选，YouTube 会自动获取" },
+      { "key": "ratio", "label": "画面比例", "placeholder": "16:9", "defaultValue": "16:9" },
+      { "key": "start", "label": "起始秒数", "inputType": "number", "placeholder": "0" }
+    ],
+    "insertTemplate": "::: ext use=\"grtblog/video\" src=\"https://www.bilibili.com/video/BV1GJ411x7h7\" title=\"视频标题\"\n:::",
+    "reserveHeight": "240px",
+    "fallbackText": "视频"
+  }
+}
