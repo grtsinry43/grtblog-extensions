@@ -3,12 +3,12 @@
   "algorithm": "sha256",
   "files": {
     "dist/entry.js": {
-      "sha256": "714ac1d345a8445a4ff991ccbe064fae90130325d9140c1e059a08dd32489002",
-      "size": 4462
+      "sha256": "8b8b187e97d779a298c71e61a486e5527c09b391a871d0c30da87c784cbe0458",
+      "size": 14671
     },
     "dist/style.css": {
-      "sha256": "347bcbd214360f18263e0d8a74271edac356946bf88d186e9cfd352e7ff3a3ce",
-      "size": 1962
+      "sha256": "537a1cc6e1695bb32b7b269de02e2ed31719d8803d3b2c96d5153d81627ef27d",
+      "size": 2233
     }
   }
 }
